@@ -1,7 +1,7 @@
-import { SignUp } from "@clerk/nextjs";
+import { SignUpView } from "@/modules/auth";
 
 const SignUpPage = () => {
-  return <SignUp />;
+  return <SignUpView />;
 };
 
 export default SignUpPage;
