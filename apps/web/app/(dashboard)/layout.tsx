@@ -1,12 +1,8 @@
 import { PropsWithChildren } from "react";
-import { AuthGuard, OrganizationGuard } from "@/modules/auth";
+import { DashboardLayout } from "@/modules/dashboard/ui/layouts/dashboard-layout";
 
-const DashboardLayout = ({ children }: PropsWithChildren) => {
-  return (
-    <AuthGuard>
-      <OrganizationGuard>{children}</OrganizationGuard>
-    </AuthGuard>
-  );
+const Layout = ({ children }: PropsWithChildren) => {
+  return <DashboardLayout>{children}</DashboardLayout>;
 };
 
-export default DashboardLayout;
+export default Layout;
