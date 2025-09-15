@@ -1,3 +1,4 @@
+"use client";
 import { useQuery } from "convex/react";
 import { api } from "@workspace/backend/_generated/api";
 import { OrganizationSwitcher } from "@clerk/nextjs";
