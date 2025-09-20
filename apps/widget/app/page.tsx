@@ -1,12 +1,14 @@
-import { Button } from "@workspace/ui/components/button";
-import { useVapi } from "@/modules/widget/hooks";
+"use client";
+import { WidgetView } from "@/modules/widget/ui/views/widget-view";
+import { use } from "react";
 
-export default function Page() {
-  const { startCall, endCall } = useVapi();
-  return (
-    <div className="flex items-center justify-center min-h-svh">
-      <Button>Start call</Button>
-      <Button>End call</Button>
-    </div>
-  );
+interface IPageProps {
+  searchParams: Promise<{
+    organizationId: string;
+  }>;
+}
+
+export default function Page({ searchParams }: IPageProps) {
+  const { organizationId } = use(searchParams);
+  return <WidgetView organizationId={organizationId} />;
 }
