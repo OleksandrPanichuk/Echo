@@ -1,4 +1,8 @@
 import { WidgetHeader } from "@/modules/widget/ui/components/widget-header";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { api } from "@workspace/backend/_generated/api";
+import { Doc } from "@workspace/backend/_generated/dataModel";
+import { Button } from "@workspace/ui/components/button";
 import {
   Form,
   FormControl,
@@ -6,14 +10,15 @@ import {
   FormItem,
   FormMessage,
 } from "@workspace/ui/components/form";
-import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@workspace/ui/components/input";
-import { Button } from "@workspace/ui/components/button";
 import { useMutation } from "convex/react";
-import { api } from "@workspace/backend/_generated/api";
-import { Doc } from "@workspace/backend/_generated/dataModel";
+import { useAtomValue, useSetAtom } from "jotai";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import {
+  contactSessionIdAtomFamily,
+  organizationIdAtom,
+} from "../../atoms/widget-atoms";
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -22,9 +27,13 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-const organizationId = "your-organization-id"; // Replace with actual organization ID logic
-
 export const WidgetAuthScreen = () => {
+  const organizationId = useAtomValue(organizationIdAtom);
+
+  const setContactSessionId = useSetAtom(
+    contactSessionIdAtomFamily(organizationId || ""),
+  );
+
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -55,11 +64,13 @@ export const WidgetAuthScreen = () => {
       currentUrl: window.location.href,
     };
 
-    await createContactSession({
+    const contactSessionId = await createContactSession({
       ...values,
       metadata,
       organizationId,
     });
+
+    setContactSessionId(contactSessionId);
   };
 
   return (
