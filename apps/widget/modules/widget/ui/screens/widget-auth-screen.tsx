@@ -18,6 +18,7 @@ import { z } from "zod";
 import {
   contactSessionIdAtomFamily,
   organizationIdAtom,
+  screenAtom,
 } from "../../atoms/widget-atoms";
 
 const formSchema = z.object({
@@ -29,6 +30,8 @@ type FormValues = z.infer<typeof formSchema>;
 
 export const WidgetAuthScreen = () => {
   const organizationId = useAtomValue(organizationIdAtom);
+
+  const setScreen = useSetAtom(screenAtom);
 
   const setContactSessionId = useSetAtom(
     contactSessionIdAtomFamily(organizationId || ""),
@@ -69,8 +72,9 @@ export const WidgetAuthScreen = () => {
       metadata,
       organizationId,
     });
-
     setContactSessionId(contactSessionId);
+
+    setScreen("selection");
   };
 
   return (
