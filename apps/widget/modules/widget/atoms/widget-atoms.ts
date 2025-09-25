@@ -6,6 +6,7 @@ import { atomFamily, atomWithStorage } from "jotai/utils";
 
 export const screenAtom = atom<WidgetScreen>("loading");
 export const organizationIdAtom = atom<string | null>(null);
+export const conversationIdAtom = atom<Id<"conversations"> | null>(null);
 
 export const contactSessionIdAtomFamily = atomFamily((organizationId: string) =>
   atomWithStorage<Id<"contactSessions"> | null>(
