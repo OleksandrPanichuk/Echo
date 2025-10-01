@@ -32,7 +32,6 @@ export const WidgetAuthScreen = () => {
   const organizationId = useAtomValue(organizationIdAtom);
 
   const setScreen = useSetAtom(screenAtom);
-
   const setContactSessionId = useSetAtom(
     contactSessionIdAtomFamily(organizationId || ""),
   );
@@ -72,8 +71,8 @@ export const WidgetAuthScreen = () => {
       metadata,
       organizationId,
     });
-    setContactSessionId(contactSessionId);
 
+    setContactSessionId(contactSessionId);
     setScreen("selection");
   };
 

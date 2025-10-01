@@ -1,9 +1,11 @@
 import { Button } from "@workspace/ui/components/button";
 import { HomeIcon, InboxIcon } from "lucide-react";
 import { cn } from "@workspace/ui/lib/utils";
+import { useAtomValue } from "jotai";
+import { screenAtom } from "@/modules/widget/atoms/widget-atoms";
 
 export const WidgetFooter = () => {
-  const screen = "selection";
+  const screen = useAtomValue(screenAtom);
   return (
     <footer
       className={"flex items-center justify-between border-t bg-background"}
