@@ -14,6 +14,7 @@ import {
 import { useMutation } from "convex/react";
 import { api } from "@workspace/backend/_generated/api";
 import { useState } from "react";
+import { WidgetFooter } from "@/modules/widget/ui/components/widget-footer";
 
 export const WidgetSelectionScreen = () => {
   const setErrorMessage = useSetAtom(errorMessageAtom);
@@ -28,13 +29,14 @@ export const WidgetSelectionScreen = () => {
   const [isPending, setIsPending] = useState(false);
 
   const createConversation = useMutation(api.public.conversations.create);
+
   const handleNewConversation = async () => {
     if (!organizationId) {
       setScreen("error");
       setErrorMessage("Missing organization ID");
       return;
     }
-    if (!contactSessionId) {
+    if (!contactSessionId) { 
       setScreen("auth");
       return;
     }
@@ -85,6 +87,7 @@ export const WidgetSelectionScreen = () => {
           <ChevronRightIcon />
         </Button>
       </div>
+      <WidgetFooter />
     </>
   );
 };
