@@ -1,5 +1,7 @@
+import { ConversationsView } from "@/modules/dashboard/ui/views/conversations-view";
+
 const ConversationsPage = () => {
-  return <div></div>;
+  return <ConversationsView />;
 };
 
 export default ConversationsPage;
