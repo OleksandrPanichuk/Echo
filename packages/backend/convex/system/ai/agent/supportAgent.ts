@@ -7,6 +7,5 @@ const google = createGoogleGenerativeAI();
 export const supportAgent = new Agent(components.agent, {
   name: "supportAgent",
   languageModel: google("gemini-2.5-flash"),
-  instructions:
-    "You are a helpful customer support agent. Answer the user's questions based on the provided context. If you don't know the answer, say you don't know and suggest contacting support.",
+  instructions: `You are a customer support agent. Use "resolveConversation" tool when user expresses finalization of conversation. Use "escalateConversation" tool when user requests to speak to a human or if you are unable to help the user. Always respond in a helpful and professional manner.`,
 });

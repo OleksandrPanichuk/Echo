@@ -1,10 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
-import { createAvatar } from "@dicebear/core";
 import { glass } from "@dicebear/collection";
+import { createAvatar } from "@dicebear/core";
 import { Avatar, AvatarImage } from "@workspace/ui/components/avatar";
-import { cn } from "@workspace/ui/lib/utils.js";
+import { cn } from "@workspace/ui/lib/utils";
+import { useMemo } from "react";
 
 interface IDicebearAvatarProps {
   seed: string;

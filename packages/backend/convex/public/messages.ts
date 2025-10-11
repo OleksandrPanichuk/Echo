@@ -1,8 +1,11 @@
-import { action, query } from "../_generated/server";
-import { ConvexError, v } from "convex/values";
-import { internal } from "../_generated/api";
-import { supportAgent } from "../system/ai/agent/supportAgent";
+import { saveMessage } from "@convex-dev/agent";
 import { paginationOptsValidator } from "convex/server";
+import { ConvexError, v } from "convex/values";
+import { components, internal } from "../_generated/api";
+import { action, query } from "../_generated/server";
+import { supportAgent } from "../system/ai/agent/supportAgent";
+import { escalateConversation } from "../system/ai/tools/escalateConversation";
+import { resolveConversation } from "../system/ai/tools/resolveConversation";
 
 export const create = action({
   args: {
@@ -45,15 +48,28 @@ export const create = action({
       });
     }
 
-    await supportAgent.generateText(
-      ctx,
-      {
+    const shouldTriggerAgent = conversation.status === "unresolved";
+
+    if (shouldTriggerAgent) {
+      await supportAgent.generateText(
+        ctx,
+        {
+          threadId: args.threadId,
+        },
+        {
+          prompt: args.prompt,
+          tools: {
+            resolveConversation,
+            escalateConversation,
+          },
+        },
+      );
+    } else {
+      await saveMessage(ctx, components.agent, {
         threadId: args.threadId,
-      },
-      {
         prompt: args.prompt,
-      },
-    );
+      });
+    }
   },
 });
 
