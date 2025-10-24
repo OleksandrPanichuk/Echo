@@ -16,6 +16,7 @@
     "@ai-sdk/google": "2.0.16",
     "@clerk/backend": "^2.15.0",
     "@convex-dev/agent": "^0.2.10",
+    "@convex-dev/agent-playground": "^0.0.19",
     "@convex-dev/rag": "^0.5.4",
     "@types/node": "^20.19.9",
     "ai": "5.0.52",
