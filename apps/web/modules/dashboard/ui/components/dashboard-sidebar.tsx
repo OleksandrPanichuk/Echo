@@ -1,12 +1,5 @@
 "use client";
-import {
-  CreditCardIcon,
-  InboxIcon,
-  LayoutDashboardIcon,
-  LibraryBigIcon,
-  MicIcon,
-  PaletteIcon,
-} from "lucide-react";
+import { OrganizationSwitcher, UserButton } from "@clerk/nextjs";
 import {
   Sidebar,
   SidebarContent,
@@ -20,10 +13,17 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@workspace/ui/components/sidebar";
-import { OrganizationSwitcher, UserButton } from "@clerk/nextjs";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
 import { cn } from "@workspace/ui/lib/utils";
+import {
+  CreditCardIcon,
+  InboxIcon,
+  LayoutDashboardIcon,
+  LibraryBigIcon,
+  MicIcon,
+  PaletteIcon,
+} from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const customerSupportItems = [
   {
@@ -139,7 +139,7 @@ export const DashboardSidebar = () => {
                     isActive={isActive(item.url)}
                     className={cn(
                       isActive(item.url) &&
-                        "bg-gradient-to-b from-sidebar-primary to-[#0b63f3]! text-sidebar-primary-foreground hover:to-[#0b63f3]/90!",
+                        "bg-gradient-to-b from-sidebar-primary to-[#0b63f3]! text-sidebar-primary-foreground! hover:to-[#0b63f3]/90!",
                     )}
                     asChild
                   >
@@ -164,7 +164,7 @@ export const DashboardSidebar = () => {
                     isActive={isActive(item.url)}
                     className={cn(
                       isActive(item.url) &&
-                        "bg-gradient-to-b from-sidebar-primary to-[#0b63f3]! text-sidebar-primary-foreground hover:to-[#0b63f3]/90!",
+                        "bg-gradient-to-b from-sidebar-primary to-[#0b63f3]! text-sidebar-primary-foreground! hover:to-[#0b63f3]/90!",
                     )}
                     asChild
                   >

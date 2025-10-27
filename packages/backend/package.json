@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@ai-sdk/google": "2.0.16",
+    "@aws-sdk/client-secrets-manager": "^3.916.0",
     "@clerk/backend": "^2.15.0",
     "@convex-dev/agent": "^0.2.10",
     "@convex-dev/agent-playground": "^0.0.19",

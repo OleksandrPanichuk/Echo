@@ -1,5 +1,7 @@
+import { VapiView } from "@/modules/plugins/ui/views/vapi-view";
+
 const VapiPage = () => {
-  return <div></div>;
+  return <VapiView />;
 };
 
 export default VapiPage;
