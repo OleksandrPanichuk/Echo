@@ -1,5 +1,6 @@
 import {
   CreateSecretCommand,
+  DeleteSecretCommand,
   GetSecretValueCommand,
   type GetSecretValueCommandOutput,
   PutSecretValueCommand,
@@ -49,6 +50,17 @@ export async function upsertSecret(
       throw error;
     }
   }
+}
+
+export async function removeSecret(secretName: string): Promise<void> {
+  const client = createSecretsMangerClient();
+
+  await client.send(
+    new DeleteSecretCommand({
+      SecretId: secretName,
+      ForceDeleteWithoutRecovery: true,
+    }),
+  );
 }
 
 export function parseSecretString<T = Record<string, unknown>>(

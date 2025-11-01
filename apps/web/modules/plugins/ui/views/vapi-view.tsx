@@ -10,7 +10,9 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { IFeature, PluginCard } from "../components/plugin-card";
+import { VapiConnectedView } from "../components/vapi-connected-view";
 import { VapiPluginForm } from "../components/vapi-plugin-form";
+import { VapiPluginRemoveDialog } from "../components/vapi-plugin-remove-dialog";
 
 const vapiFeatures: IFeature[] = [
   {
@@ -43,7 +45,7 @@ export const VapiView = () => {
   const [connectOpen, setConnectOpen] = useState(false);
   const [removeOpen, setRemoveOpen] = useState(false);
 
-  const handleSubmit = () => {
+  const toggleConnection = () => {
     if (vapiPlugin) {
       setRemoveOpen(true);
     } else {
@@ -53,6 +55,7 @@ export const VapiView = () => {
 
   return (
     <>
+      <VapiPluginRemoveDialog open={removeOpen} onOpenChange={setRemoveOpen} />
       <VapiPluginForm open={connectOpen} onOpenChange={setConnectOpen} />
       <div className="flex min-h-screen flex-col bg-muted p-8">
         <div className="mx-auto w-full max-w-screen-md">
@@ -64,13 +67,13 @@ export const VapiView = () => {
           </div>
           <div className="mt-8">
             {vapiPlugin ? (
-              <p>Connected!!</p>
+              <VapiConnectedView onDisconnect={toggleConnection} />
             ) : (
               <PluginCard
                 features={vapiFeatures}
                 serviceName="Vapi"
                 serviceImage="/vapi.jpg"
-                onSubmit={handleSubmit}
+                onSubmit={toggleConnection}
                 isDisabled={vapiPlugin === undefined}
               />
             )}

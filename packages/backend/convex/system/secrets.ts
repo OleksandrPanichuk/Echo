@@ -1,7 +1,7 @@
 import { v } from "convex/values";
 import { internal } from "../_generated/api";
 import { internalAction } from "../_generated/server";
-import { upsertSecret } from "../lib/secrets";
+import { removeSecret, upsertSecret } from "../lib/secrets";
 
 export const upsert = internalAction({
   args: {
@@ -19,6 +19,16 @@ export const upsert = internalAction({
       secretName,
       organizationId: args.organizationId,
     });
+    return { status: "Success" };
+  },
+});
+
+export const remove = internalAction({
+  args: {
+    secretName: v.string(),
+  },
+  handler: async (ctx, args) => {
+    await removeSecret(args.secretName);
     return { status: "Success" };
   },
 });

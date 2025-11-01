@@ -1,4 +1,5 @@
 import { ConvexError, v } from "convex/values";
+import { internal } from "../_generated/api";
 import { mutation, query } from "../_generated/server";
 
 export const remove = mutation({
@@ -39,6 +40,10 @@ export const remove = mutation({
     }
 
     await ctx.db.delete(existingPlugin._id);
+
+    await ctx.scheduler.runAfter(0, internal.system.secrets.remove, {
+      secretName: existingPlugin.secretName,
+    });
   },
 });
 
