@@ -1,5 +1,7 @@
+import { CustomizationView } from "@/modules/customization/ui/views/customization-view";
+
 const CustomizationsPage = () => {
-  return <div></div>;
+  return <CustomizationView />;
 };
 
 export default CustomizationsPage;
