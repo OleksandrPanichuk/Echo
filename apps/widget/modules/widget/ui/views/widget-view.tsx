@@ -8,6 +8,7 @@ import { WidgetSelectionScreen } from "../screens/widget-selection-screen";
 import { WidgetChatScreen } from "@/modules/widget/ui/screens/widget-chat-screen";
 import { WidgetInboxScreen } from "@/modules/widget/ui/screens/widget-inbox-screen";
 import { WidgetVoiceScreen } from "@/modules/widget/ui/screens/widget-voice-screen";
+import { WidgetContactScreen } from "@/modules/widget/ui/screens/widget-contact-screen";
 
 interface IWidgetViewProps {
   organizationId: string;
@@ -24,15 +25,11 @@ export const WidgetView = ({ organizationId }: IWidgetViewProps) => {
     inbox: <WidgetInboxScreen />,
     selection: <WidgetSelectionScreen />,
     chat: <WidgetChatScreen />,
-    contact: <p>TODO: Contact</p>,
+    contact: <WidgetContactScreen />,
   };
 
   return (
-    <main
-      className={
-        "flex w-full h-full min-h-screen flex-col overflow-hidden rounded-xl border bg-muted"
-      }
-    >
+    <main className="flex w-full h-full flex-col overflow-hidden rounded-xl border bg-muted">
       {screenComponents[screen]}
     </main>
   );
