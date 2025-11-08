@@ -41,7 +41,7 @@ export default defineSchema({
         viewportSize: v.optional(v.string()),
         timezone: v.optional(v.string()),
         timezoneOffset: v.optional(v.number()),
-        cookieEnabled: v.optional(v.boolean()),
+        cookiesEnabled: v.optional(v.boolean()),
         referrer: v.optional(v.string()),
         currentUrl: v.optional(v.string()),
       }),
