@@ -1,5 +1,6 @@
-const BillingPage = () => {
-  return <div></div>;
-};
+import { BillingView } from "@/modules/billing/ui/views/billing-view";
 
-export default BillingPage;
+const Page = () => {
+  return <BillingView />;
+};
+export default Page;
