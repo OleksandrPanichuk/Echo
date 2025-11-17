@@ -33,7 +33,7 @@ type InfoSection = {
 
 export const ContactPanel = () => {
   const params = useParams();
-  const conversationId = params.conversationsId as Id<"conversations"> | null;
+  const conversationId = params.conversationId as Id<"conversations"> | null;
 
   const contactSession = useQuery(
     api.private.contactSessions.getOneByConversationId,

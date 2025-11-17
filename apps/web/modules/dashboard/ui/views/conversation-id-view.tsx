@@ -35,6 +35,8 @@ import { MoreHorizontalIcon, Wand2Icon } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { toast } from "sonner";
+import { Protect } from "@clerk/nextjs";
 
 interface IConversationIdViewProps {
   conversationId: Id<"conversations">;
@@ -114,6 +116,7 @@ export const ConversationIdView = ({
       form.setValue("message", response);
     } catch (error) {
       console.error(error);
+      toast.error("");
     } finally {
       setIsEnhancing(false);
     }
@@ -217,29 +220,43 @@ export const ConversationIdView = ({
               )}
             />
             <AIInputToolbar>
-              <AIInputTools>
-                <AIInputButton
+              <Protect
+                condition={(has) => has({ plan: "pro" })}
+                fallback={
+                  <AIInputTools>
+                    <AIInputButton disabled>
+                      <Wand2Icon />
+                      Enhance (Pro only)
+                    </AIInputButton>
+                  </AIInputTools>
+                }
+              >
+                <AIInputTools>
+                  <AIInputButton
+                    disabled={
+                      conversation?.status === "resolved" ||
+                      isEnhancing ||
+                      !form.formState.isValid
+                    }
+                    onClick={handleEnhanceResponse}
+                  >
+                    <Wand2Icon />
+                    {isEnhancing ? "Enhancing..." : "Enhance"}
+                  </AIInputButton>
+                </AIInputTools>
+              </Protect>
+              <div className={"flex-1 flex justify-end"}>
+                <AIInputSubmit
                   disabled={
                     conversation?.status === "resolved" ||
-                    isEnhancing ||
-                    !form.formState.isValid
+                    !form.formState.isValid ||
+                    form.formState.isSubmitting ||
+                    isEnhancing
                   }
-                  onClick={handleEnhanceResponse}
-                >
-                  <Wand2Icon />
-                  {isEnhancing ? "Enhancing..." : "Enhance"}
-                </AIInputButton>
-              </AIInputTools>
-              <AIInputSubmit
-                disabled={
-                  conversation?.status === "resolved" ||
-                  !form.formState.isValid ||
-                  form.formState.isSubmitting ||
-                  isEnhancing
-                }
-                status={"ready"}
-                type={"submit"}
-              />
+                  status={"ready"}
+                  type={"submit"}
+                />
+              </div>
             </AIInputToolbar>
           </AIInput>
         </Form>
