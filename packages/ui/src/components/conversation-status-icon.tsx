@@ -22,7 +22,6 @@ const statusConfig = {
 
 export const ConversationStatusIcon = ({
   status,
-  className,
 }: IConversationStatusIconProps) => {
   const config = statusConfig[status];
   const Icon = config.icon;
