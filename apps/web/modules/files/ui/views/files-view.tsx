@@ -115,7 +115,7 @@ export const FilesView = () => {
                   if (isLoadingFirstPage) {
                     return (
                       <TableRow>
-                        <TableCell className={"h-24 text-center col-span-4"}>
+                        <TableCell colSpan={4} className={"h-24 text-center "}>
                           Loading files...
                         </TableCell>
                       </TableRow>
@@ -125,7 +125,7 @@ export const FilesView = () => {
                   if (files.results.length === 0) {
                     return (
                       <TableRow>
-                        <TableCell className={"h-24 text-center col-span-4"}>
+                        <TableCell colSpan={4} className={"h-24 text-center"}>
                           No files found
                         </TableCell>
                       </TableRow>
